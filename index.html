@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Happy Birthday Anusri</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,600&family=Poppins:wght@300;400;500;600;700&family=Dancing+Script:wght@600;700&family=Caveat:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Ambient particle canvas, sits behind everything -->
+<canvas id="sparkle-canvas"></canvas>
+
+<!-- Sound toggle, visible after password screen -->
+<button id="sound-toggle" class="sound-toggle hidden" aria-label="Toggle music">
+  <svg id="sound-icon-on" viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm11.5 3a3.5 3.5 0 0 0-2-3.15v6.3a3.5 3.5 0 0 0 2-3.15z"/></svg>
+  <svg id="sound-icon-off" viewBox="0 0 24 24" width="20" height="20" style="display:none"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm11.7 3l2.15-2.15-.7-.7L15 11.3l-2.15-2.15-.7.7L14.3 12l-2.15 2.15.7.7L15 12.7l2.15 2.15.7-.7L15.7 12z"/></svg>
+</button>
+
+<div id="app">
+
+  <!-- SCREEN 0 : LOADING -->
+  <section class="screen active" id="screen-loading">
+    <div class="kitten kitten-loading" aria-hidden="true">
+      <svg viewBox="0 0 200 200" width="120" height="120">
+        <ellipse cx="100" cy="130" rx="55" ry="48" fill="#fff"/>
+        <circle cx="100" cy="78" r="46" fill="#fff"/>
+        <path d="M62 46 L50 18 L82 40 Z" fill="#fff"/>
+        <path d="M138 46 L150 18 L118 40 Z" fill="#fff"/>
+        <path d="M67 40 L60 24 L80 36 Z" fill="#F6B8C6"/>
+        <path d="M133 40 L140 24 L120 36 Z" fill="#F6B8C6"/>
+        <ellipse cx="82" cy="82" rx="4.5" ry="6" fill="#3a2230"/>
+        <ellipse cx="118" cy="82" rx="4.5" ry="6" fill="#3a2230"/>
+        <path d="M92 96 Q100 102 108 96" stroke="#3a2230" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        <ellipse cx="100" cy="90" rx="4" ry="3" fill="#F49CB1"/>
+        <path d="M60 86 Q40 82 30 86 M60 92 Q38 94 28 96" stroke="#e8b9c4" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+        <path d="M140 86 Q160 82 170 86 M140 92 Q162 94 172 96" stroke="#e8b9c4" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+        <g transform="translate(100 44) rotate(-8)">
+          <path d="M-18 0 C-30 -14 -14 -22 0 -6 C14 -22 30 -14 18 0 C30 14 14 22 0 6 C-14 22 -30 14 -18 0 Z" fill="#E75480"/>
+          <circle cx="0" cy="0" r="6" fill="#C2185B"/>
+        </g>
+      </svg>
+    </div>
+    <p class="loading-text">Preparing Something Special<span class="dots">...</span></p>
+    <div class="loading-bar-track"><div class="loading-bar-fill" id="loading-fill"></div></div>
+    <p class="loading-percent" id="loading-percent">0%</p>
+  </section>
+
+  <!-- SCREEN 1 : PASSWORD -->
+  <section class="screen" id="screen-password">
+    <div class="glass-card password-card" id="phone-shell">
+      <div class="kitten-mini" id="kitten-password"></div>
+      <div class="lock-icon">
+        <svg viewBox="0 0 24 24" width="30" height="30"><path fill="currentColor" d="M12 1a5 5 0 0 0-5 5v3H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-9a2 2 0 0 0-2-2h-1V6a5 5 0 0 0-5-5zm0 2a3 3 0 0 1 3 3v3H9V6a3 3 0 0 1 3-3z"/></svg>
+      </div>
+      <p class="phone-label">Enter Passcode</p>
+      <div class="passcode-dots">
+        <span class="dot" data-i="0"></span><span class="dot" data-i="1"></span>
+        <span class="dot" data-i="2"></span><span class="dot" data-i="3"></span>
+      </div>
+      <div class="keypad" id="keypad">
+        <button class="key" data-key="1"><svg class="key-heart" viewBox="0 0 64 58"><path d="M32 56 C10 41 2 27 2 15 C2 6 9 0 18 0 C25 0 30 4 32 10 C34 4 39 0 46 0 C55 0 62 6 62 15 C62 27 54 41 32 56 Z"/></svg><span class="key-label">1</span></button>
+        <button class="key" data-key="2"><svg class="key-heart" viewBox="0 0 64 58"><path d="M32 56 C10 41 2 27 2 15 C2 6 9 0 18 0 C25 0 30 4 32 10 C34 4 39 0 46 0 C55 0 62 6 62 15 C62 27 54 41 32 56 Z"/></svg><span class="key-label">2</span></button>
+        <button class="key" data-key="3"><svg class="key-heart" viewBox="0 0 64 58"><path d="M32 56 C10 41 2 27 2 15 C2 6 9 0 18 0 C25 0 30 4 32 10 C34 4 39 0 46 0 C55 0 62 6 62 15 C62 27 54 41 32 56 Z"/></svg><span class="key-label">3</span></button>
+        <button class="key" data-key="4"><svg class="key-heart" viewBox="0 0 64 58"><path d="M32 56 C10 41 2 27 2 15 C2 6 9 0 18 0 C25 0 30 4 32 10 C34 4 39 0 46 0 C55 0 62 6 62 15 C62 27 54 41 32 56 Z"/></svg><span class="key-label">4</span></button>
+        <button class="key" data-key="5"><svg class="key-heart" viewBox="0 0 64 58"><path d="M32 56 C10 41 2 27 2 15 C2 6 9 0 18 0 C25 0 30 4 32 10 C34 4 39 0 46 0 C55 0 62 6 62 15 C62 27 54 41 32 56 Z"/></svg><span class="key-label">5</span></button>
+        <button class="key" data-key="6"><svg class="key-heart" viewBox="0 0 64 58"><path d="M32 56 C10 41 2 27 2 15 C2 6 9 0 18 0 C25 0 30 4 32 10 C34 4 39 0 46 0 C55 0 62 6 62 15 C62 27 54 41 32 56 Z"/></svg><span class="key-label">6</span></button>
+        <button class="key" data-key="7"><svg class="key-heart" viewBox="0 0 64 58"><path d="M32 56 C10 41 2 27 2 15 C2 6 9 0 18 0 C25 0 30 4 32 10 C34 4 39 0 46 0 C55 0 62 6 62 15 C62 27 54 41 32 56 Z"/></svg><span class="key-label">7</span></button>
+        <button class="key" data-key="8"><svg class="key-heart" viewBox="0 0 64 58"><path d="M32 56 C10 41 2 27 2 15 C2 6 9 0 18 0 C25 0 30 4 32 10 C34 4 39 0 46 0 C55 0 62 6 62 15 C62 27 54 41 32 56 Z"/></svg><span class="key-label">8</span></button>
+        <button class="key" data-key="9"><svg class="key-heart" viewBox="0 0 64 58"><path d="M32 56 C10 41 2 27 2 15 C2 6 9 0 18 0 C25 0 30 4 32 10 C34 4 39 0 46 0 C55 0 62 6 62 15 C62 27 54 41 32 56 Z"/></svg><span class="key-label">9</span></button>
+        <button class="key key-clear" data-key="clear"><svg class="key-heart" viewBox="0 0 64 58"><path d="M32 56 C10 41 2 27 2 15 C2 6 9 0 18 0 C25 0 30 4 32 10 C34 4 39 0 46 0 C55 0 62 6 62 15 C62 27 54 41 32 56 Z"/></svg><span class="key-label">✕</span></button>
+        <button class="key" data-key="0"><svg class="key-heart" viewBox="0 0 64 58"><path d="M32 56 C10 41 2 27 2 15 C2 6 9 0 18 0 C25 0 30 4 32 10 C34 4 39 0 46 0 C55 0 62 6 62 15 C62 27 54 41 32 56 Z"/></svg><span class="key-label">0</span></button>
+        <button class="key key-back" data-key="back"><svg class="key-heart" viewBox="0 0 64 58"><path d="M32 56 C10 41 2 27 2 15 C2 6 9 0 18 0 C25 0 30 4 32 10 C34 4 39 0 46 0 C55 0 62 6 62 15 C62 27 54 41 32 56 Z"/></svg><span class="key-label">⌫</span></button>
+      </div>
+      <p class="hint-text">A birthday only she knows the date of ✨</p>
+    </div>
+  </section>
+
+  <!-- SCREEN 2 : WELCOME -->
+  <section class="screen" id="screen-welcome">
+    <div class="glass-card center-card">
+      <div class="kitten-mini" id="kitten-welcome"></div>
+      <h1 class="heading">Hi Anusri <span class="heart">💖</span></h1>
+      <p class="subtitle">Every birthday marks a new beginning.<br>Today...<br>Let's celebrate not just another year,<br>but every dream, every lesson and every step forward.</p>
+      <button class="btn-primary" data-next="screen-countdown">✨ Let's Begin</button>
+    </div>
+  </section>
+
+  <!-- SCREEN 3 : COUNTDOWN -->
+  <section class="screen" id="screen-countdown">
+    <div class="glass-card center-card">
+      <div class="kitten-mini" id="kitten-countdown"></div>
+      <div class="heart-frame">
+        <svg viewBox="0 0 200 180" class="heart-outline"><path d="M100 170 C40 130 5 90 5 55 C5 25 28 5 55 5 C75 5 92 17 100 35 C108 17 125 5 145 5 C172 5 195 25 195 55 C195 90 160 130 100 170 Z" fill="none" stroke="url(#heartGrad)" stroke-width="3"/>
+          <defs><linearGradient id="heartGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#FF6B9A"/><stop offset="100%" stop-color="#B3003C"/></linearGradient></defs>
+        </svg>
+        <div class="countdown-number" id="countdown-days">--</div>
+        <div class="countdown-label">Days To Go<br>for My Birthday</div>
+      </div>
+      <button class="btn-primary" data-next="screen-cake">🎉 Start The Celebration</button>
+    </div>
+  </section>
+
+  <!-- SCREEN 4 : CAKE -->
+  <section class="screen" id="screen-cake">
+    <div class="glass-card center-card">
+      <div class="kitten-mini" id="kitten-cake"></div>
+      <h2 class="heading-sm">Make a wish, Anusri</h2>
+      <div class="cake-wrap" id="cake-wrap">
+        <svg viewBox="0 0 220 220" width="220" height="220" id="cake-svg">
+          <ellipse cx="110" cy="196" rx="88" ry="14" fill="#C2185B" opacity="0.25"/>
+          <rect x="35" y="150" width="150" height="40" rx="10" fill="#F7C9D6"/>
+          <rect x="35" y="150" width="150" height="10" fill="#fff" opacity="0.5"/>
+          <rect x="50" y="105" width="120" height="48" rx="10" fill="#E75480"/>
+          <rect x="50" y="105" width="120" height="10" fill="#fff" opacity="0.4"/>
+          <path d="M50 150 Q60 140 70 150 Q80 140 90 150 Q100 140 110 150 Q120 140 130 150 Q140 140 150 150 Q160 140 170 150" fill="none" stroke="#fff" stroke-width="4" opacity="0.6"/>
+          <g id="candle-group">
+            <g class="candle" data-candle="0" transform="translate(75 60)">
+              <rect x="-4" y="20" width="8" height="35" rx="3" fill="#FFD1DC"/>
+              <ellipse class="flame" cx="0" cy="12" rx="6" ry="10" fill="#FFC168"/>
+              <ellipse cx="0" cy="14" rx="3" ry="5" fill="#FF8A3D"/>
+            </g>
+            <g class="candle" data-candle="1" transform="translate(110 52)">
+              <rect x="-4" y="20" width="8" height="43" rx="3" fill="#FFD1DC"/>
+              <ellipse class="flame" cx="0" cy="12" rx="6" ry="10" fill="#FFC168"/>
+              <ellipse cx="0" cy="14" rx="3" ry="5" fill="#FF8A3D"/>
+            </g>
+            <g class="candle" data-candle="2" transform="translate(145 60)">
+              <rect x="-4" y="20" width="8" height="35" rx="3" fill="#FFD1DC"/>
+              <ellipse class="flame" cx="0" cy="12" rx="6" ry="10" fill="#FFC168"/>
+              <ellipse cx="0" cy="14" rx="3" ry="5" fill="#FF8A3D"/>
+            </g>
+          </g>
+        </svg>
+      </div>
+      <p class="hint-text" id="cake-hint">Tap the candles to blow them out</p>
+      <button class="btn-primary hidden" id="btn-cake-next" data-next="screen-balloons">🎂 Make A Wish</button>
+    </div>
+  </section>
+
+  <!-- SCREEN 5 : BALLOONS -->
+  <section class="screen" id="screen-balloons">
+    <div class="glass-card center-card wide-card">
+      <div class="kitten-mini" id="kitten-balloons"></div>
+      <h2 class="heading-sm">Pop each balloon to reveal a little truth</h2>
+      <div class="balloon-field" id="balloon-field">
+        <div class="balloon" data-quote="Dream Bigger." style="--c1:#E75480;--c2:#C2185B;--x:6%"></div>
+        <div class="balloon" data-quote="Stay Curious." style="--c1:#FF6B9A;--c2:#E75480;--x:26%"></div>
+        <div class="balloon" data-quote="Build With Passion." style="--c1:#C2185B;--c2:#B3003C;--x:46%"></div>
+        <div class="balloon" data-quote="Progress Beats Perfection." style="--c1:#E75480;--c2:#FF6B9A;--x:66%"></div>
+        <div class="balloon" data-quote="Your Best Chapter Is Ahead." style="--c1:#B3003C;--c2:#C2185B;--x:84%"></div>
+      </div>
+      <p class="quote-reveal" id="quote-reveal">&nbsp;</p>
+      <button class="btn-primary hidden" id="btn-balloons-next" data-next="screen-letter">🎈 Pop The Magic</button>
+    </div>
+  </section>
+
+  <!-- SCREEN 6 : LETTER -->
+  <section class="screen" id="screen-letter">
+    <div class="glass-card center-card">
+      <div class="kitten-mini" id="kitten-letter"></div>
+      <div class="envelope" id="envelope">
+        <div class="envelope-back"></div>
+        <div class="letter-paper" id="letter-paper">
+          <p class="letter-text">Dear Anusri,<br><br>
+          Keep dreaming.<br>Keep building.<br>Keep believing.<br><br>
+          Every project you create brings you one step closer to your biggest dream.
+          May this birthday remind you that your journey has only just begun.<br><br>
+          Happy Birthday.<br><br>
+          <span class="letter-sign">With Love,<br>Future You ❤️</span></p>
+        </div>
+        <div class="envelope-flap"></div>
+        <div class="envelope-seal">💌</div>
+        <div class="letter-kitten" id="letter-kitten"></div>
+      </div>
+      <p class="hint-text" id="envelope-hint">Tap the envelope to open it</p>
+      <button class="btn-primary hidden" id="btn-letter-next" data-next="screen-ribbon">💌 Read My Heart</button>
+    </div>
+  </section>
+
+  <!-- SCREEN 7 : RIBBON / PHOTO REVEAL -->
+  <section class="screen" id="screen-ribbon">
+    <div class="glass-card center-card wide-card">
+      <div class="kitten-mini" id="kitten-ribbon"></div>
+      <h2 class="heading-sm">A gift, just for you</h2>
+      <div class="gift-frame" id="gift-frame">
+        <img src="assets/anusri-photo.jpeg" alt="Anusri" class="gift-photo" id="gift-photo">
+        <div class="gift-overlay" id="gift-overlay"></div>
+        <div class="ribbon-vert" id="ribbon-vert"></div>
+        <div class="ribbon-horz" id="ribbon-horz"></div>
+        <div class="gift-shimmer"></div>
+        <div class="gift-tag" id="gift-tag">
+          <span class="tag-icon">🎀</span>
+          <span class="tag-text">Reveal The Magic</span>
+        </div>
+      </div>
+      <button class="btn-primary hidden" id="btn-ribbon-next" data-next="screen-final">🎊 Celebrate With Me</button>
+    </div>
+  </section>
+
+  <!-- SCREEN 8 : FINAL WISHES -->
+  <section class="screen" id="screen-final">
+    <canvas id="fireworks-canvas"></canvas>
+    <div class="glass-card center-card">
+      <div class="kitten-mini" id="kitten-final"></div>
+      <h1 class="heading">Happy Birthday<br>Anusri 🎉</h1>
+      <p class="subtitle">May this year bring bigger dreams,<br>greater opportunities,<br>stronger confidence,<br>and endless happiness.<br><br>
+      Never stop believing.<br>Never stop creating.<br>Never stop becoming the best version of yourself.</p>
+      <button class="btn-primary" data-next="screen-ending">🌸 See You Soon</button>
+    </div>
+  </section>
+
+  <!-- SCREEN 9 : ENDING -->
+  <section class="screen" id="screen-ending">
+    <div class="glass-card center-card">
+      <div class="kitten-mini" id="kitten-ending"></div>
+      <p class="ending-line">Designed with Passion</p>
+      <p class="ending-line">Developed with Dedication</p>
+      <p class="ending-line">Created with Dreams</p>
+      <p class="signature">Anusri</p>
+      <p class="tagline">Developer • Dreamer • Creator</p>
+      <button class="btn-primary" id="btn-restart">🌸 Watch Again</button>
+    </div>
+  </section>
+
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/canvas-confetti/1.9.3/confetti.browser.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
